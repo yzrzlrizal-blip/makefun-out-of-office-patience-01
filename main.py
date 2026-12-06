@@ -18,6 +18,12 @@ def main() -> int:
     if not LINE.strip():
         print("entry is only whitespace", file=sys.stderr)
         return 1
+    if LINE != LINE.strip():
+        print("entry has leading or trailing whitespace", file=sys.stderr)
+        return 1
+    if not LINE.endswith("."):
+        print("entry must end in a full stop, like a real auto-reply", file=sys.stderr)
+        return 1
     if "\n" in LINE or "\r" in LINE:
         print("entry must be a single line", file=sys.stderr)
         return 1
